@@ -1,0 +1,722 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Helen's London — Hair & Nail Extensions</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Outfit:wght@200;300;400;500&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --mocha: #C4A882;
+  --mocha-mid: #A8886A;
+  --mocha-deep: #7A5C42;
+  --cream: #F5EDE0;
+  --cream-warm: #EDE0CC;
+  --charcoal: #1C1410;
+  --charcoal-mid: #2E201A;
+  --copper: #B87333;
+  --copper-light: #D4956A;
+  --serif: 'Playfair Display', Georgia, serif;
+  --sans: 'Outfit', sans-serif;
+}
+
+html { scroll-behavior: smooth; overflow-x: hidden; }
+body { background: var(--charcoal); color: var(--charcoal); font-family: var(--sans); font-weight: 300; overflow-x: hidden; cursor: none; }
+
+/* CURSOR */
+.cur { position: fixed; width: 8px; height: 8px; background: var(--mocha); border-radius: 50%; pointer-events: none; z-index: 9999; transform: translate(-50%,-50%); transition: width .3s, height .3s; mix-blend-mode: screen; }
+.cur-r { position: fixed; width: 34px; height: 34px; border: 1px solid var(--copper); border-radius: 50%; pointer-events: none; z-index: 9998; transform: translate(-50%,-50%); transition: width .4s, height .4s; }
+
+/* NAV */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 500;
+  padding: 1.8rem 3.5rem;
+  display: grid; grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  transition: background .5s, padding .5s;
+}
+nav.scrolled {
+  background: rgba(28,20,16,0.92); backdrop-filter: blur(18px);
+  padding: 1rem 3.5rem;
+  border-bottom: 1px solid rgba(196,168,130,0.12);
+}
+.nav-left, .nav-right { display: flex; gap: 2.5rem; align-items: center; }
+.nav-right { justify-content: flex-end; }
+.nav-link { font-size: .65rem; letter-spacing: .2em; text-transform: uppercase; color: rgba(245,237,224,.6); text-decoration: none; transition: color .3s; }
+.nav-link:hover { color: var(--mocha); }
+.nav-logo { font-family: var(--serif); font-size: 1.25rem; font-weight: 700; letter-spacing: .08em; color: var(--cream); text-decoration: none; text-align: center; }
+.nav-book {
+  font-size: .6rem; letter-spacing: .2em; text-transform: uppercase;
+  padding: .6rem 1.6rem;
+  border: 1px solid rgba(196,168,130,.4); color: var(--mocha);
+  text-decoration: none; border-radius: 50px;
+  transition: all .3s;
+}
+.nav-book:hover { background: var(--copper); border-color: var(--copper); color: white; }
+
+/* ===================== HERO ===================== */
+.hero {
+  position: relative; width: 100vw; min-height: 100vh;
+  background: var(--charcoal);
+  display: flex; align-items: center; justify-content: center;
+  overflow: hidden;
+}
+
+/* warm ambient glow behind portrait */
+.hero-glow {
+  position: absolute;
+  width: 700px; height: 700px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(196,168,130,.22) 0%, transparent 70%);
+  top: 50%; left: 50%; transform: translate(-50%,-50%);
+  animation: pulseGlow 5s ease-in-out infinite;
+}
+@keyframes pulseGlow {
+  0%,100% { transform: translate(-50%,-50%) scale(1); opacity:.7; }
+  50% { transform: translate(-50%,-50%) scale(1.15); opacity:1; }
+}
+
+/* BIG GHOST LETTERS */
+.hero-ghost-l, .hero-ghost-r {
+  position: absolute; top: 50%; transform: translateY(-50%);
+  font-family: var(--serif); font-size: clamp(7rem,14vw,14rem);
+  font-weight: 900; font-style: italic;
+  color: transparent; -webkit-text-stroke: 1px rgba(196,168,130,.08);
+  pointer-events: none; white-space: nowrap; user-select: none; letter-spacing: -.02em;
+}
+.hero-ghost-l { left: -1rem; }
+.hero-ghost-r { right: -1rem; text-align: right; }
+
+/* PORTRAIT FRAME — centered, curved */
+.portrait-wrap {
+  position: relative; z-index: 4;
+  width: clamp(300px, 38vw, 520px);
+  height: clamp(440px, 78vh, 760px);
+  border-radius: 260px;
+  overflow: hidden;
+  border: 1px solid rgba(196,168,130,.25);
+  box-shadow:
+    0 0 0 8px rgba(196,168,130,.06),
+    0 0 0 16px rgba(196,168,130,.04),
+    0 60px 120px rgba(0,0,0,.6);
+  animation: floatPortrait 7s ease-in-out infinite;
+  flex-shrink: 0;
+}
+@keyframes floatPortrait {
+  0%,100% { transform: translateY(0px) rotate(-.3deg); }
+  50% { transform: translateY(-18px) rotate(.3deg); }
+}
+.portrait-img {
+  width: 100%; height: 100%;
+  object-fit: cover; object-position: center top;
+  display: block;
+  transition: transform .8s ease;
+}
+.portrait-wrap:hover .portrait-img { transform: scale(1.04); }
+
+/* warm overlay on portrait */
+.portrait-overlay {
+  position: absolute; inset: 0;
+  background: linear-gradient(to bottom, transparent 55%, rgba(28,20,16,.55) 100%);
+  border-radius: inherit;
+}
+
+/* SPINNING RING */
+.portrait-ring {
+  position: absolute; z-index: 3;
+  width: calc(clamp(300px,38vw,520px) + 40px);
+  height: calc(clamp(440px,78vh,760px) + 40px);
+  border-radius: 300px;
+  border: 1px dashed rgba(196,168,130,.2);
+  top: 50%; left: 50%;
+  transform: translate(-50%,-50%);
+  animation: spinRing 25s linear infinite;
+}
+.portrait-ring-2 {
+  position: absolute; z-index: 3;
+  width: calc(clamp(300px,38vw,520px) + 80px);
+  height: calc(clamp(440px,78vh,760px) + 80px);
+  border-radius: 350px;
+  border: 1px solid rgba(196,168,130,.07);
+  top: 50%; left: 50%;
+  transform: translate(-50%,-50%);
+  animation: spinRing 40s linear infinite reverse;
+}
+@keyframes spinRing { from { transform: translate(-50%,-50%) rotate(0deg); } to { transform: translate(-50%,-50%) rotate(360deg); } }
+
+/* LEFT TEXT */
+.hero-left {
+  position: absolute; left: 4rem; top: 50%; transform: translateY(-50%);
+  z-index: 5; max-width: 280px;
+}
+.hero-right {
+  position: absolute; right: 4rem; top: 50%; transform: translateY(-50%);
+  z-index: 5; text-align: right; max-width: 280px;
+}
+.h-eyebrow {
+  display: flex; align-items: center; gap: .8rem;
+  margin-bottom: 1.2rem;
+  opacity: 0; animation: risein .9s ease forwards .5s;
+}
+.hero-right .h-eyebrow { justify-content: flex-end; }
+.eyeline { width: 32px; height: 1px; background: var(--copper); opacity: .6; }
+.eyetext { font-size: .58rem; letter-spacing: .28em; text-transform: uppercase; color: var(--mocha); opacity: .8; }
+.h-title {
+  font-family: var(--serif); font-size: clamp(2.2rem,4vw,3.5rem);
+  font-weight: 900; line-height: 1; color: var(--cream);
+  letter-spacing: -.01em;
+  opacity: 0; animation: risein 1s ease forwards .7s;
+}
+.h-title em { font-style: italic; font-weight: 400; color: var(--mocha); display: block; }
+.h-sub {
+  font-size: .78rem; line-height: 1.9; color: rgba(245,237,224,.45);
+  margin-top: 1rem; letter-spacing: .03em;
+  opacity: 0; animation: risein 1s ease forwards .9s;
+}
+.h-actions {
+  margin-top: 1.8rem; display: flex; flex-direction: column; gap: .8rem;
+  opacity: 0; animation: risein 1s ease forwards 1.1s;
+}
+.hero-right .h-actions { align-items: flex-end; }
+
+/* HERO BOTTOM */
+.hero-bottom {
+  position: absolute; bottom: 0; left: 0; right: 0; z-index: 5;
+  display: flex; justify-content: space-between; align-items: flex-end;
+  padding: 2rem 3.5rem;
+}
+.hb-location { font-size: .58rem; letter-spacing: .22em; text-transform: uppercase; color: rgba(245,237,224,.3); }
+.hb-scroll {
+  display: flex; align-items: center; gap: .8rem;
+  font-size: .55rem; letter-spacing: .22em; text-transform: uppercase; color: rgba(245,237,224,.3);
+}
+.hb-bar { width: 50px; height: 1px; background: rgba(245,237,224,.15); position: relative; overflow: hidden; }
+.hb-bar::after { content:''; position: absolute; left:-100%; top:0; width:100%; height:100%; background: var(--copper-light); animation: barslide 2s ease-in-out infinite; }
+@keyframes barslide { 0%{left:-100%} 100%{left:100%} }
+
+@keyframes risein { from{opacity:0;transform:translateY(22px)} to{opacity:1;transform:translateY(0)} }
+
+/* BUTTONS — pill shaped */
+.btn-pill {
+  display: inline-block; font-size: .62rem; letter-spacing: .2em; text-transform: uppercase; font-weight: 500;
+  padding: .85rem 2.2rem; border-radius: 50px; text-decoration: none; transition: all .35s;
+  background: var(--copper); color: white;
+}
+.btn-pill:hover { background: var(--mocha-mid); transform: translateY(-2px); box-shadow: 0 12px 30px rgba(184,115,51,.3); }
+.btn-pill-ghost {
+  display: inline-block; font-size: .62rem; letter-spacing: .2em; text-transform: uppercase;
+  padding: .82rem 2rem; border-radius: 50px; text-decoration: none; transition: all .35s;
+  border: 1px solid rgba(196,168,130,.35); color: var(--mocha);
+}
+.btn-pill-ghost:hover { border-color: var(--copper); color: var(--copper); transform: translateY(-2px); }
+
+/* ===================== MARQUEE ===================== */
+.marquee-wrap { background: var(--mocha-deep); padding: .9rem 0; overflow: hidden; }
+.marquee-track { display: inline-flex; animation: roll 20s linear infinite; }
+.m-item { font-size: .6rem; letter-spacing: .22em; text-transform: uppercase; color: var(--cream-warm); padding: 0 2rem; opacity: .8; }
+.m-sep { color: var(--copper); font-size: .4rem; vertical-align: middle; }
+@keyframes roll { from{transform:translateX(0)} to{transform:translateX(-50%)} }
+
+/* ===================== SERVICES ===================== */
+.services { background: var(--charcoal); padding: 8rem 3.5rem; }
+.sec-header { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 4.5rem; }
+.sec-label { font-size: .58rem; letter-spacing: .3em; text-transform: uppercase; color: var(--copper); margin-bottom: .8rem; }
+.sec-title { font-family: var(--serif); font-size: clamp(2.5rem,4.5vw,4rem); font-weight: 700; color: var(--cream); line-height: 1.05; }
+.sec-title em { font-style: italic; font-weight: 400; color: var(--mocha); }
+.svc-grid { display: grid; grid-template-columns: 1.5fr 1fr 1fr; gap: 1.2rem; }
+.svc-card { position: relative; overflow: hidden; border-radius: 20px; cursor: pointer; }
+.svc-card:first-child { grid-row: span 2; }
+.svc-card:first-child img { height: 660px; }
+.svc-card:not(:first-child) img { height: 295px; }
+.svc-card img { width: 100%; object-fit: cover; display: block; transition: transform .9s cubic-bezier(.25,.46,.45,.94); }
+.svc-card:hover img { transform: scale(1.08); }
+.svc-shade { position: absolute; inset: 0; background: linear-gradient(to top, rgba(28,20,16,.9) 0%, transparent 55%); transition: opacity .3s; border-radius: 20px; }
+.svc-body { position: absolute; bottom: 0; left: 0; right: 0; padding: 1.8rem; }
+.svc-num { font-size: .52rem; letter-spacing: .22em; color: var(--copper-light); opacity: .7; margin-bottom: .35rem; }
+.svc-name { font-family: var(--serif); font-weight: 700; color: white; line-height: 1.1; margin-bottom: .5rem; }
+.svc-card:first-child .svc-name { font-size: 2.2rem; }
+.svc-card:not(:first-child) .svc-name { font-size: 1.4rem; }
+.svc-desc { font-size: .72rem; color: rgba(245,237,224,.5); line-height: 1.7; max-height: 0; overflow: hidden; transition: max-height .5s, opacity .4s; opacity: 0; }
+.svc-card:hover .svc-desc { max-height: 80px; opacity: 1; }
+.svc-btn {
+  display: inline-flex; align-items: center; gap: .5rem;
+  font-size: .58rem; letter-spacing: .18em; text-transform: uppercase;
+  color: var(--copper-light); text-decoration: none;
+  margin-top: .8rem; padding: .5rem 1.2rem; border-radius: 50px;
+  border: 1px solid rgba(184,115,51,.3);
+  opacity: 0; transform: translateY(8px); transition: opacity .4s .1s, transform .4s .1s, background .3s;
+}
+.svc-card:hover .svc-btn { opacity: 1; transform: translateY(0); }
+.svc-btn:hover { background: rgba(184,115,51,.15); }
+
+/* ===================== VIDEO SECTION ===================== */
+.video-section {
+  position: relative; width: 100%; height: 90vh; min-height: 600px;
+  overflow: hidden; display: flex; align-items: center; justify-content: center;
+}
+.video-bg {
+  position: absolute; inset: 0; z-index: 0;
+}
+.video-bg iframe {
+  position: absolute;
+  top: 50%; left: 50%;
+  width: 100vw; height: 56.25vw; /* 16:9 */
+  min-height: 100%; min-width: 177.78vh;
+  transform: translate(-50%,-50%);
+  pointer-events: none; border: none;
+}
+.video-overlay {
+  position: absolute; inset: 0; z-index: 1;
+  background: linear-gradient(to bottom,
+    var(--charcoal) 0%,
+    rgba(28,20,16,.55) 20%,
+    rgba(28,20,16,.35) 50%,
+    rgba(28,20,16,.55) 80%,
+    var(--charcoal) 100%
+  );
+}
+.video-content { position: relative; z-index: 2; text-align: center; padding: 2rem; }
+.video-pill {
+  display: inline-flex; align-items: center; gap: .8rem;
+  font-size: .58rem; letter-spacing: .25em; text-transform: uppercase; color: var(--mocha);
+  padding: .6rem 1.6rem; border-radius: 50px; border: 1px solid rgba(196,168,130,.3);
+  margin-bottom: 2rem;
+  animation: pulseRing 2.5s ease-in-out infinite;
+}
+@keyframes pulseRing {
+  0%,100% { box-shadow: 0 0 0 0 rgba(196,168,130,.3); }
+  50% { box-shadow: 0 0 0 10px rgba(196,168,130,0); }
+}
+.v-dot { width: 7px; height: 7px; background: var(--copper); border-radius: 50%; animation: blink 1.5s ease-in-out infinite; }
+@keyframes blink { 0%,100%{opacity:1} 50%{opacity:.3} }
+.video-title {
+  font-family: var(--serif); font-size: clamp(3rem,7vw,6rem);
+  font-weight: 900; color: var(--cream); line-height: .95;
+  letter-spacing: -.02em; margin-bottom: 1.5rem;
+}
+.video-title em { font-style: italic; font-weight: 400; color: var(--mocha); display: block; }
+.video-sub { font-size: .82rem; color: rgba(245,237,224,.45); letter-spacing: .06em; margin-bottom: 2.5rem; }
+
+/* Play btn */
+.play-btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 72px; height: 72px; border-radius: 50%;
+  border: 1px solid rgba(196,168,130,.35); color: var(--mocha);
+  font-size: 1.2rem; text-decoration: none; cursor: pointer; background: transparent;
+  transition: all .4s; position: relative;
+  animation: floatBtn 4s ease-in-out infinite;
+}
+@keyframes floatBtn { 0%,100%{transform:scale(1)} 50%{transform:scale(1.07)} }
+.play-btn::before {
+  content:''; position: absolute; inset: -8px; border-radius: 50%;
+  border: 1px dashed rgba(196,168,130,.15);
+  animation: spinRing 12s linear infinite;
+}
+.play-btn:hover { background: rgba(196,168,130,.12); border-color: var(--copper); color: var(--copper); }
+
+/* ===================== ABOUT ===================== */
+.about { display: grid; grid-template-columns: 1fr 1fr; min-height: 85vh; background: var(--cream); }
+.about-photo { position: relative; overflow: hidden; }
+.about-photo img { width: 100%; height: 100%; object-fit: cover; object-position: center top; display: block; transition: transform 8s ease; }
+.about-photo:hover img { transform: scale(1.04); }
+
+/* curved image overlay on right edge */
+.about-photo::after { content:''; position: absolute; inset: 0; background: linear-gradient(to right, transparent 70%, var(--cream) 100%); }
+
+.about-text { background: var(--cream); display: flex; flex-direction: column; justify-content: center; padding: 6rem 5rem 6rem 4rem; }
+.about-label { font-size: .58rem; letter-spacing: .3em; text-transform: uppercase; color: var(--copper); margin-bottom: 1.2rem; }
+.about-title { font-family: var(--serif); font-size: clamp(2.5rem,4vw,4rem); font-weight: 900; line-height: 1.05; color: var(--charcoal); margin-bottom: 1.8rem; }
+.about-title em { font-style: italic; font-weight: 400; color: var(--mocha-deep); display: block; }
+.about-body { font-size: .86rem; line-height: 2; color: var(--charcoal-mid); opacity: .75; margin-bottom: 1rem; max-width: 400px; }
+.about-divider { width: 44px; height: 1px; background: var(--copper); margin: 1.8rem 0; }
+.about-stats { display: flex; gap: 2.5rem; margin-bottom: 2rem; }
+.astat-n { font-family: var(--serif); font-size: 2.8rem; font-weight: 900; color: var(--mocha-deep); line-height: 1; }
+.astat-l { font-size: .58rem; letter-spacing: .16em; text-transform: uppercase; color: var(--charcoal); opacity: .45; margin-top: .25rem; }
+
+/* ===================== FEATURE BAND ===================== */
+.feat-band { background: var(--mocha-deep); padding: 5rem 3.5rem; display: grid; grid-template-columns: repeat(3,1fr); gap: 0; }
+.feat-item { padding: 2rem 2.5rem; border-right: 1px solid rgba(255,255,255,.1); }
+.feat-item:last-child { border-right: none; }
+.feat-num { font-family: var(--serif); font-size: 3rem; font-weight: 900; color: rgba(245,237,224,.1); line-height: 1; margin-bottom: .8rem; }
+.feat-title { font-family: var(--serif); font-size: 1.3rem; font-weight: 700; color: var(--cream); margin-bottom: .7rem; }
+.feat-desc { font-size: .76rem; color: rgba(245,237,224,.5); line-height: 1.8; }
+
+/* ===================== TESTIMONIAL ===================== */
+.testi-sec { background: var(--charcoal); padding: 7rem 3.5rem; text-align: center; position: relative; overflow: hidden; }
+.testi-sec::before { content:'"'; font-family: var(--serif); font-size: 22rem; font-weight: 900; color: transparent; -webkit-text-stroke: 1px rgba(196,168,130,.06); position: absolute; top: -4rem; left: 50%; transform: translateX(-50%); pointer-events: none; line-height: 1; }
+.testi-label { font-size: .58rem; letter-spacing: .3em; text-transform: uppercase; color: var(--copper); margin-bottom: 2rem; opacity: .8; }
+.testi-q { font-family: var(--serif); font-size: clamp(1.6rem,3vw,2.4rem); font-style: italic; font-weight: 400; color: var(--cream); line-height: 1.6; max-width: 720px; margin: 0 auto 1.5rem; transition: opacity .5s; }
+.testi-stars { color: var(--copper); letter-spacing: .3em; font-size: .7rem; margin-bottom: .8rem; }
+.testi-auth { font-size: .62rem; letter-spacing: .2em; text-transform: uppercase; color: rgba(245,237,224,.3); transition: opacity .5s; }
+.testi-dots { display: flex; justify-content: center; gap: .5rem; margin-top: 2.5rem; }
+.tdot { width: 6px; height: 6px; border-radius: 50px; background: rgba(196,168,130,.2); border: none; cursor: pointer; transition: all .3s; }
+.tdot.on { background: var(--copper); width: 24px; }
+
+/* ===================== CTA ===================== */
+.cta-sec {
+  position: relative; min-height: 65vh; display: flex; align-items: center; justify-content: center;
+  overflow: hidden; background: var(--charcoal-mid);
+}
+.cta-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 30%; filter: saturate(.5) brightness(.7); }
+.cta-overlay { position: absolute; inset: 0; background: rgba(196,168,130,.55); }
+.cta-inner { position: relative; z-index: 2; text-align: center; padding: 3rem 2rem; }
+.cta-eye { font-size: .58rem; letter-spacing: .3em; text-transform: uppercase; color: var(--charcoal); opacity: .55; margin-bottom: 1.2rem; }
+.cta-title { font-family: var(--serif); font-size: clamp(3rem,8vw,7rem); font-weight: 900; color: var(--charcoal); line-height: .92; letter-spacing: -.02em; margin-bottom: 1.5rem; }
+.cta-title em { font-style: italic; font-weight: 400; }
+.cta-sub { font-size: .8rem; color: var(--charcoal-mid); opacity: .65; letter-spacing: .06em; margin-bottom: 2.5rem; }
+
+/* ===================== FOOTER ===================== */
+footer { background: var(--charcoal); padding: 5rem 3.5rem 2.5rem; }
+.ft-top { display: grid; grid-template-columns: 1.5fr 1fr 1fr 1fr; gap: 4rem; padding-bottom: 3rem; border-bottom: 1px solid rgba(196,168,130,.08); margin-bottom: 2rem; }
+.ft-logo { font-family: var(--serif); font-size: 1.8rem; font-weight: 700; color: var(--cream); margin-bottom: .8rem; }
+.ft-desc { font-size: .75rem; color: rgba(245,237,224,.3); line-height: 1.9; max-width: 220px; margin-bottom: 1.5rem; }
+.ft-socs { display: flex; flex-wrap: wrap; gap: .5rem; }
+.ft-soc { font-size: .56rem; letter-spacing: .14em; text-transform: uppercase; padding: .4rem 1rem; border-radius: 50px; border: 1px solid rgba(196,168,130,.2); color: var(--mocha); text-decoration: none; transition: all .3s; }
+.ft-soc:hover { border-color: var(--copper); color: var(--copper-light); }
+.ft-colh { font-size: .56rem; letter-spacing: .25em; text-transform: uppercase; color: var(--copper); margin-bottom: 1.4rem; opacity: .7; }
+.ft-links { list-style: none; display: flex; flex-direction: column; gap: .8rem; }
+.ft-links a { font-size: .78rem; color: rgba(245,237,224,.35); text-decoration: none; transition: color .3s; }
+.ft-links a:hover { color: var(--mocha); }
+.ft-btm { display: flex; justify-content: space-between; align-items: center; }
+.ft-copy { font-size: .6rem; color: rgba(245,237,224,.18); letter-spacing: .1em; }
+
+/* SCROLL REVEAL */
+.rev { opacity: 0; transform: translateY(36px); transition: opacity .85s ease, transform .85s ease; }
+.rev.on { opacity: 1; transform: translateY(0); }
+.d1 { transition-delay: .12s; }
+.d2 { transition-delay: .24s; }
+.d3 { transition-delay: .36s; }
+</style>
+</head>
+<body>
+
+<div class="cur" id="cur"></div>
+<div class="cur-r" id="curR"></div>
+
+<!-- NAV -->
+<nav id="nav">
+  <div class="nav-left">
+    <a href="#" class="nav-link">Home</a>
+    <a href="#about" class="nav-link">About</a>
+    <a href="#" class="nav-link">Instagram</a>
+  </div>
+  <a href="#" class="nav-logo">Helen's London</a>
+  <div class="nav-right">
+    <a href="#services" class="nav-link">Services</a>
+    <a href="#" class="nav-link">Blog</a>
+    <a href="#book" class="nav-book">Book Now</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-glow"></div>
+
+  <div class="hero-ghost-l">HELEN'S</div>
+  <div class="hero-ghost-r">LONDON</div>
+
+  <!-- spinning rings behind portrait -->
+  <div class="portrait-ring" style="position:absolute;top:50%;left:50%;z-index:3;width:min(600px,44vw);height:min(820px,82vh);border-radius:300px;border:1px dashed rgba(196,168,130,.14);transform:translate(-50%,-50%);animation:spinRing 30s linear infinite;"></div>
+  <div class="portrait-ring" style="position:absolute;top:50%;left:50%;z-index:3;width:min(660px,50vw);height:min(880px,88vh);border-radius:350px;border:1px solid rgba(196,168,130,.06);transform:translate(-50%,-50%);animation:spinRing 50s linear infinite reverse;"></div>
+
+  <!-- CENTERED PORTRAIT -->
+  <div style="position:relative;z-index:4;width:clamp(280px,36vw,480px);height:clamp(440px,78vh,730px);border-radius:240px;overflow:hidden;border:1px solid rgba(196,168,130,.22);box-shadow:0 0 0 8px rgba(196,168,130,.05),0 0 0 18px rgba(196,168,130,.03),0 60px 120px rgba(0,0,0,.65);animation:floatPortrait 7s ease-in-out infinite;flex-shrink:0;">
+    <img
+      src="https://static.wixstatic.com/media/11062b_f944cb52c5694af4a3f143f0801cddfc~mv2.jpg/v1/fill/w_900,h_1200,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/11062b_f944cb52c5694af4a3f143f0801cddfc~mv2.jpg"
+      alt="Helen's London" style="width:100%;height:100%;object-fit:cover;object-position:center top;display:block;">
+    <div style="position:absolute;inset:0;background:linear-gradient(to bottom,transparent 55%,rgba(28,20,16,.5) 100%);"></div>
+  </div>
+
+  <!-- LEFT TEXT -->
+  <div class="hero-left">
+    <div class="h-eyebrow">
+      <div class="eyeline"></div>
+      <span class="eyetext">London's Premier Studio</span>
+    </div>
+    <h1 class="h-title">Your<br>Destination<br><em>for Beauty</em></h1>
+    <p class="h-sub">Bespoke hair &amp; nail extensions crafted with precision and artistry.</p>
+    <div class="h-actions">
+      <a href="#services" class="btn-pill">Explore Services</a>
+    </div>
+  </div>
+
+  <!-- RIGHT TEXT -->
+  <div class="hero-right">
+    <div class="h-eyebrow" style="justify-content:flex-end;">
+      <span class="eyetext">Est. London</span>
+      <div class="eyeline"></div>
+    </div>
+    <h2 class="h-title" style="text-align:right;">Hair &amp;<br>Nail<br><em>Extensions</em></h2>
+    <p class="h-sub" style="text-align:right;">Tailored to enhance your natural beauty and boost your confidence.</p>
+    <div class="h-actions" style="align-items:flex-end;">
+      <a href="#book" class="btn-pill-ghost">Book a Session →</a>
+    </div>
+  </div>
+
+  <!-- BOTTOM BAR -->
+  <div class="hero-bottom">
+    <span class="hb-location">London, United Kingdom</span>
+    <div class="hb-scroll"><div class="hb-bar"></div><span>Scroll to explore</span></div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-wrap">
+  <div class="marquee-track">
+    <span class="m-item">Hair Extensions <span class="m-sep">◆</span></span>
+    <span class="m-item">Nail Art <span class="m-sep">◆</span></span>
+    <span class="m-item">Colouring <span class="m-sep">◆</span></span>
+    <span class="m-item">Facials <span class="m-sep">◆</span></span>
+    <span class="m-item">Styling <span class="m-sep">◆</span></span>
+    <span class="m-item">Waxing <span class="m-sep">◆</span></span>
+    <span class="m-item">Threading <span class="m-sep">◆</span></span>
+    <span class="m-item">Manicure <span class="m-sep">◆</span></span>
+    <span class="m-item">Pedicure <span class="m-sep">◆</span></span>
+    <span class="m-item">Hair Extensions <span class="m-sep">◆</span></span>
+    <span class="m-item">Nail Art <span class="m-sep">◆</span></span>
+    <span class="m-item">Colouring <span class="m-sep">◆</span></span>
+    <span class="m-item">Facials <span class="m-sep">◆</span></span>
+    <span class="m-item">Styling <span class="m-sep">◆</span></span>
+    <span class="m-item">Waxing <span class="m-sep">◆</span></span>
+    <span class="m-item">Threading <span class="m-sep">◆</span></span>
+    <span class="m-item">Manicure <span class="m-sep">◆</span></span>
+    <span class="m-item">Pedicure <span class="m-sep">◆</span></span>
+  </div>
+</div>
+
+<!-- SERVICES -->
+<section class="services" id="services">
+  <div class="sec-header rev">
+    <div>
+      <p class="sec-label">What We Do</p>
+      <h2 class="sec-title">Our <em>Signature</em><br>Services</h2>
+    </div>
+    <a href="#" class="btn-pill-ghost" style="color:var(--mocha);border-color:rgba(196,168,130,.3);">View All →</a>
+  </div>
+  <div class="svc-grid">
+    <div class="svc-card rev">
+      <img src="https://static.wixstatic.com/media/11062b_7e2d0215d4184a4692ada3ada4537b70~mv2.jpg/v1/fill/w_900,h_1200,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/11062b_7e2d0215d4184a4692ada3ada4537b70~mv2.jpg" alt="Hair">
+      <div class="svc-shade"></div>
+      <div class="svc-body">
+        <p class="svc-num">01 / Hair</p>
+        <h3 class="svc-name">Hair Care &<br>Extensions</h3>
+        <p class="svc-desc">Precision cuts, bespoke extensions, vibrant colour — every strand transformed with artistry.</p>
+        <a href="#" class="svc-btn">Explore →</a>
+      </div>
+    </div>
+    <div class="svc-card rev d1">
+      <img src="https://static.wixstatic.com/media/11062b_54084ab8b9634c21806fe6d67b60f9fa~mv2.jpg/v1/fill/w_700,h_500,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/11062b_54084ab8b9634c21806fe6d67b60f9fa~mv2.jpg" alt="Nails">
+      <div class="svc-shade"></div>
+      <div class="svc-body">
+        <p class="svc-num">02 / Nails</p>
+        <h3 class="svc-name">Nail Extensions</h3>
+        <p class="svc-desc">Bespoke nail art that turns every detail into a statement.</p>
+        <a href="#" class="svc-btn">Explore →</a>
+      </div>
+    </div>
+    <div class="svc-card rev d2">
+      <img src="https://static.wixstatic.com/media/7f813716279546d89dc1eaef3ae1754f.jpg/v1/fill/w_700,h_500,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/7f813716279546d89dc1eaef3ae1754f.jpg" alt="Face">
+      <div class="svc-shade"></div>
+      <div class="svc-body">
+        <p class="svc-num">03 / Face</p>
+        <h3 class="svc-name">Face Care</h3>
+        <p class="svc-desc">Rejuvenating facials, threading, and waxing for radiant skin.</p>
+        <a href="#" class="svc-btn">Explore →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== VIDEO SECTION ===================== -->
+<section class="video-section">
+  <div class="video-bg">
+    <!--
+      SWAP the YouTube video ID below with your own salon promo video.
+      Format: https://www.youtube.com/embed/YOUR_VIDEO_ID?autoplay=1&mute=1&loop=1&playlist=YOUR_VIDEO_ID&controls=0
+    -->
+    <iframe
+      src="https://www.youtube.com/embed/pQ4SJKYkrAE?autoplay=1&mute=1&loop=1&playlist=pQ4SJKYkrAE&controls=0&showinfo=0&rel=0&modestbranding=1&playsinline=1"
+      allow="autoplay; fullscreen"
+      frameborder="0"
+      title="Helen's London Salon Video">
+    </iframe>
+  </div>
+  <div class="video-overlay"></div>
+  <div class="video-content rev">
+    <div class="video-pill">
+      <div class="v-dot"></div>
+      <span>Now Playing</span>
+    </div>
+    <h2 class="video-title">
+      Beauty in<br><em>Motion</em>
+    </h2>
+    <p class="video-sub">Watch the craft — precision, passion, perfection.</p>
+    <button class="play-btn" onclick="this.closest('.video-section').querySelector('iframe').src += '&controls=1'">▶</button>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div class="about-photo rev">
+    <img src="https://static.wixstatic.com/media/11062b_c286312c677b4be7873a881167d1a0ebf000.jpg/v1/fill/w_900,h_1100,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/11062b_c286312c677b4be7873a881167d1a0ebf000.jpg" alt="About">
+  </div>
+  <div class="about-text rev d1">
+    <p class="about-label">Our Philosophy</p>
+    <h2 class="about-title">True Beauty<br><em>Comes From<br>Within</em></h2>
+    <p class="about-body">At Helen's London, our dedicated professionals are committed to enhancing your natural beauty and boosting your confidence through bespoke services tailored to your individual needs.</p>
+    <p class="about-body">Whether you're seeking a haircut, a rejuvenating facial, or a meticulous manicure — our talented team will surpass your expectations every time.</p>
+    <div class="about-divider"></div>
+    <div class="about-stats">
+      <div><div class="astat-n">8+</div><div class="astat-l">Years of craft</div></div>
+      <div><div class="astat-n">2k+</div><div class="astat-l">Happy clients</div></div>
+      <div><div class="astat-n">15+</div><div class="astat-l">Expert artists</div></div>
+    </div>
+    <a href="#" class="btn-pill" style="align-self:flex-start;">Our Full Story</a>
+  </div>
+</section>
+
+<!-- FEATURE BAND -->
+<div class="feat-band">
+  <div class="feat-item rev">
+    <div class="feat-num">01</div>
+    <h3 class="feat-title">Premium Products</h3>
+    <p class="feat-desc">Professional-grade products sourced from leading beauty houses worldwide.</p>
+  </div>
+  <div class="feat-item rev d1">
+    <div class="feat-num">02</div>
+    <h3 class="feat-title">Master Stylists</h3>
+    <p class="feat-desc">Every artist trained to the highest standards in cutting-edge techniques.</p>
+  </div>
+  <div class="feat-item rev d2">
+    <div class="feat-num">03</div>
+    <h3 class="feat-title">Bespoke Experience</h3>
+    <p class="feat-desc">No two clients alike. Every visit personalised to bring out your most confident self.</p>
+  </div>
+</div>
+
+<!-- TESTIMONIAL -->
+<section class="testi-sec">
+  <p class="testi-label">Client Stories</p>
+  <blockquote class="testi-q" id="tQ">They completely transformed my hair. I walked out feeling like a different person — more confident, more me. Helen's London is truly the best.</blockquote>
+  <div class="testi-stars">★ ★ ★ ★ ★</div>
+  <p class="testi-auth" id="tA">— Priya M., London</p>
+  <div class="testi-dots">
+    <button class="tdot on" data-i="0"></button>
+    <button class="tdot" data-i="1"></button>
+    <button class="tdot" data-i="2"></button>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-sec" id="book">
+  <img class="cta-img" src="https://static.wixstatic.com/media/11062b_f944cb52c5694af4a3f143f0801cddfc~mv2.jpg/v1/fill/w_1600,h_900,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/11062b_f944cb52c5694af4a3f143f0801cddfc~mv2.jpg" alt="">
+  <div class="cta-overlay"></div>
+  <div class="cta-inner rev">
+    <p class="cta-eye">Ready for Your Transformation?</p>
+    <h2 class="cta-title">Book Your<br><em>Appointment</em></h2>
+    <p class="cta-sub">London's premier beauty destination awaits.</p>
+    <a href="#" class="btn-pill" style="font-size:.68rem;padding:1rem 2.8rem;">Reserve Your Session</a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="ft-top">
+    <div>
+      <div class="ft-logo">Helen's London</div>
+      <p class="ft-desc">Your destination for premium hair and nail extensions. Crafted with artistry, delivered with care.</p>
+      <div class="ft-socs">
+        <a href="https://www.instagram.com/helens_london/" class="ft-soc">Instagram</a>
+        <a href="https://www.facebook.com/Helenslondon" class="ft-soc">Facebook</a>
+        <a href="https://api.whatsapp.com/send/?phone=447961793809" class="ft-soc">WhatsApp</a>
+        <a href="https://www.tiktok.com/@helenslondon" class="ft-soc">TikTok</a>
+      </div>
+    </div>
+    <div>
+      <p class="ft-colh">Navigate</p>
+      <ul class="ft-links">
+        <li><a href="#">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#">Blog</a></li>
+        <li><a href="#">Members</a></li>
+      </ul>
+    </div>
+    <div>
+      <p class="ft-colh">Services</p>
+      <ul class="ft-links">
+        <li><a href="#">Hair Extensions</a></li>
+        <li><a href="#">Nail Extensions</a></li>
+        <li><a href="#">Facials</a></li>
+        <li><a href="#">Styling</a></li>
+        <li><a href="#">Waxing & Threading</a></li>
+      </ul>
+    </div>
+    <div>
+      <p class="ft-colh">Connect</p>
+      <ul class="ft-links">
+        <li><a href="#">Plans & Pricing</a></li>
+        <li><a href="#">Gift Cards</a></li>
+        <li><a href="#">Refer Friends</a></li>
+        <li><a href="#">Privacy Policy</a></li>
+        <li><a href="#">Terms</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="ft-btm">
+    <span class="ft-copy">© 2025 Helen's London. All rights reserved.</span>
+    <span class="ft-copy">Crafted with precision · London</span>
+  </div>
+</footer>
+
+<script>
+// Cursor
+const cur = document.getElementById('cur'), curR = document.getElementById('curR');
+let mx=0,my=0,rx=0,ry=0;
+document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;});
+(function anim(){
+  cur.style.cssText+=`;left:${mx}px;top:${my}px;`;
+  rx+=(mx-rx)*.11; ry+=(my-ry)*.11;
+  curR.style.cssText+=`;left:${rx}px;top:${ry}px;`;
+  requestAnimationFrame(anim);
+})();
+
+// Nav
+const nav=document.getElementById('nav');
+window.addEventListener('scroll',()=>nav.classList.toggle('scrolled',scrollY>80));
+
+// Reveal
+const obs=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');obs.unobserve(e.target);}}),{threshold:.1});
+document.querySelectorAll('.rev').forEach(el=>obs.observe(el));
+
+// Float portrait animation
+const kf=`@keyframes floatPortrait{0%,100%{transform:translateY(0px) rotate(-.3deg)}50%{transform:translateY(-18px) rotate(.3deg)}}
+@keyframes spinRing{from{transform:translate(-50%,-50%) rotate(0deg)}to{transform:translate(-50%,-50%) rotate(360deg)}}`;
+const st=document.createElement('style');st.textContent=kf;document.head.appendChild(st);
+
+// Testimonials
+const ts=[
+  {q:"They completely transformed my hair. I walked out feeling like a different person — more confident, more me. Helen's London is truly the best.",a:"— Priya M., London"},
+  {q:"My nail extensions are always flawless. The team's attention to detail is unmatched. I wouldn't go anywhere else.",a:"— Sarah K., Chelsea"},
+  {q:"The most luxurious experience. They genuinely care about what you want and deliver beyond expectations every single time.",a:"— Aisha R., Canary Wharf"}
+];
+let ti=0;
+const tQ=document.getElementById('tQ'),tA=document.getElementById('tA');
+const dots=document.querySelectorAll('.tdot');
+function setT(i){
+  ti=i; tQ.style.opacity=tA.style.opacity='0';
+  setTimeout(()=>{
+    tQ.textContent=ts[i].q; tA.textContent=ts[i].a;
+    tQ.style.transition=tA.style.transition='opacity .6s';
+    tQ.style.opacity=tA.style.opacity='1';
+    dots.forEach((d,j)=>d.classList.toggle('on',j===i));
+  },350);
+}
+dots.forEach(d=>d.addEventListener('click',()=>setT(+d.dataset.i)));
+setInterval(()=>setT((ti+1)%ts.length),5000);
+</script>
+</body>
+</html>
